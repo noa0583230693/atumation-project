@@ -12,10 +12,7 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import pageObjects.*;
 import report.ExtentTestManager;
-
 import java.time.Duration;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
 import static pageObjects.Enums.enumMenu.BITUACH;
 import static pageObjects.Enums.enumMenu.BUDGETS;
 
@@ -26,7 +23,8 @@ public class BtlTest extends BtlBaseTest {
     public void Birthallowance() {
         ExtentTest test = ExtentTestManager.getTest();
         HomePage homePage = new HomePage(driver);
-        BirthAllowancePage pageBirthAllowance = homePage.openPageBirthAllowance();
+        homePage.searchFor("חישוב סכום דמי לידה ליום");
+        BirthAllowancePage pageBirthAllowance = new BirthAllowancePage(driver);
         test.info("בדיקה שדף  חישוב סכום דמי לידה ליום עלה");
         Assertions.assertTrue(pageBirthAllowance.isOnPage(), "בדיקה שדף חישוב סכום דמי לידה ליום עלה");
     }

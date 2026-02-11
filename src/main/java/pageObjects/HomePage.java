@@ -9,13 +9,13 @@ public class HomePage extends BtlBasePage{
     public HomePage(WebDriver driver) {
         super(driver);
     }
-   public BirthAllowancePage openPageBirthAllowance()
-    {
-        String content="חישוב סכום דמי לידה ליום";
+
+    public void searchFor(String text) {
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-        search(content);
-        return new BirthAllowancePage(driver);
+        search(text);
     }
+
+
     public BrunchesPage OpenbrunchesPage()
     {
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));

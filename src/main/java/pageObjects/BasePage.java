@@ -1,7 +1,13 @@
 package pageObjects;
 
+import org.openqa.selenium.OutputType;
+import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.PageFactory;
+
+import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
 
 public abstract class BasePage {
     WebDriver driver;
@@ -10,4 +16,6 @@ public abstract class BasePage {
         this.driver = driver;
         PageFactory.initElements(driver,this);
     }
+
+
 }

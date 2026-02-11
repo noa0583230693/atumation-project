@@ -4,16 +4,22 @@ import com.aventstack.extentreports.reporter.ExtentSparkReporter;
 import extentions.ExtentReportExtension;
 import io.github.bonigarcia.wdm.WebDriverManager;
 import io.github.bonigarcia.wdm.managers.EdgeDriverManager;
-import org.junit.jupiter.api.AfterAll;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.*;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.openqa.selenium.OutputType;
+import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
+import report.ExtentTestManager;
 
+import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+
+
+
 
 
 @ExtendWith(ExtentReportExtension.class)
@@ -56,8 +62,42 @@ public class BtlBaseTest {
     }
 
     @AfterEach
-    public void closeDriver(){
+    public void closeDriverAndScreenShot(TestInfo testInfo){
+
+
+        ExtentTest test = ExtentTestManager.getTest();
+
+        // אם הטסט נכשל – Extent כבר יודע
+        if (test.getModel().getStatus().toString().equalsIgnoreCase("FAIL")) {
+
+            String screenshotPath = takeScreenshot(
+                    testInfo.getDisplayName()
+            );
+
+            if (screenshotPath != null) {
+                test.addScreenCaptureFromPath(screenshotPath);
+            }
+        }
         driver.quit();
+    }
+
+
+    protected String takeScreenshot(String testName) {
+        try {
+            File src = ((TakesScreenshot) driver).getScreenshotAs(OutputType.FILE);
+
+            String path = "test-output/screenshots/"
+                    + testName + "_" + System.currentTimeMillis() + ".png";
+
+            File dest = new File(path);
+            dest.getParentFile().mkdirs();
+
+            Files.copy(src.toPath(), dest.toPath(), StandardCopyOption.REPLACE_EXISTING);
+
+            return path;
+        } catch (Exception e) {
+            return null;
+        }
     }
 }
 
